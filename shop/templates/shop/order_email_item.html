@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <style>
+        @import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+        body {
+            font-family: "Montserrat", sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #4D55CC;
+        }
+        .order-summary {
+            list-style-type: none;
+            padding: 0;
+        }
+        .order-summary li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .order-summary li:last-child {
+            border-bottom: none;
+        }
+        .order-summary strong {
+            display: block;
+        }
+        .total-amount {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-uppercase text-center">Order Confirmation</h2>
+        <p>Thank you for your order!</p>
+        <p><strong>Name:</strong> {{ order.user.first_name }} {{ order.user.last_name }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+        <p><strong>Payment Option:</strong> CASH ON DELIVERY</p>
+        <h3>Order Summary</h3>
+        <ul class="order-summary">
+            {% for item in order.items.all %}
+            <li>
+                <strong>Product:</strong> {{ item.product.name }}<br>
+                <strong>Quantity:</strong> {{ item.quantity }}<br>
+                <strong>Price:</strong> Php {{ item.price }}<br>
+                <strong>Total:</strong> Php {{ order.total }}
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="total-amount"><strong>Total Amount:</strong> Php{{ order.total }}</p>
+        <p>We will notify you once your order is shipped.</p>
+    </div>
+</body>
+</html>

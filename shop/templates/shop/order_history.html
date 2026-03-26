@@ -1,0 +1,36 @@
+{% extends 'shop/base.html' %}
+{% block title %}Order History{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4 text-black text-uppercase">Order History</h1>
+    <div class="table-responsive">
+        <table id="orderHistoryTable" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Order Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>Php {{ order.total }}</td>
+                    <td>{{ order.order_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    $(document).ready(function() {
+        $('#orderHistoryTable').DataTable();
+    });
+</script>
+{% endblock %}

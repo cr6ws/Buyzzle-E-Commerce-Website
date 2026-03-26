@@ -1,0 +1,71 @@
+{% extends 'shop/admin_base.html' %}
+{% block title %}Admin Users{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4" style="color: #211C84;">Users</h2>
+<div class="table-responsive">
+    <table id="userTable" class="table table-striped">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.first_name }}</td>
+                <td>{{ user.last_name }}</td>
+                <td>
+                    <button class="btn btn-danger btn-sm" style="background-color: #DC3545; border: none;" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-id="{{ user.id }}" data-username="{{ user.username }}">Delete</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Delete User Modal -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteUserModalLabel">Delete User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the user "<span id="deleteUsername"></span>"?</p>
+                <form id="deleteUserForm" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" style="background-color: #DC3545; border: none;">Delete</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#userTable').DataTable();
+    });
+
+    // Delete User Modal
+    const deleteUserModal = document.getElementById('deleteUserModal');
+    deleteUserModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        const username = button.getAttribute('data-username');
+
+        const form = deleteUserModal.querySelector('form');
+        form.action = `/admin_users/delete/${id}/`;
+        deleteUserModal.querySelector('#deleteUsername').textContent = username;
+    });
+</script>
+{% endblock %}

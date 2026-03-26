@@ -1,0 +1,490 @@
+{% extends 'shop/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<!-- Preloader -->
+<div id="preloader" class="loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: white; z-index: 9999; display: flex; justify-content: center; align-items: center;">
+  <div class="truckWrapper">
+    <div class="truckBody">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 198 93" class="trucksvg">
+        <path stroke-width="3" stroke="#282828" fill="#F83D3D" d="M135 22.5H177.264C178.295 22.5 179.22 23.133 179.594 24.0939L192.33 56.8443C192.442 57.1332 192.5 57.4404 192.5 57.7504V89C192.5 90.3807 191.381 91.5 190 91.5H135C133.619 91.5 132.5 90.3807 132.5 89V25C132.5 23.6193 133.619 22.5 135 22.5Z"></path>
+        <path stroke-width="3" stroke="#282828" fill="#7D7C7C" d="M146 33.5H181.741C182.779 33.5 183.709 34.1415 184.078 35.112L190.538 52.112C191.16 53.748 189.951 55.5 188.201 55.5H146C144.619 55.5 143.5 54.3807 143.5 53V36C143.5 34.6193 144.619 33.5 146 33.5Z"></path>
+        <path stroke-width="2" stroke="#282828" fill="#282828" d="M150 65C150 65.39 149.763 65.8656 149.127 66.2893C148.499 66.7083 147.573 67 146.5 67C145.427 67 144.501 66.7083 143.873 66.2893C143.237 65.8656 143 65.39 143 65C143 64.61 143.237 64.1344 143.873 63.7107C144.501 63.2917 145.427 63 146.5 63C147.573 63 148.499 63.2917 149.127 63.7107C149.763 64.1344 150 64.61 150 65Z"></path>
+        <rect stroke-width="2" stroke="#282828" fill="#FFFCAB" rx="1" height="7" width="5" y="63" x="187"></rect>
+        <rect stroke-width="2" stroke="#282828" fill="#282828" rx="1" height="11" width="4" y="81" x="193"></rect>
+        <rect stroke-width="3" stroke="#282828" fill="#DFDFDF" rx="2.5" height="90" width="121" y="1.5" x="6.5"></rect>
+        <rect stroke-width="2" stroke="#282828" fill="#DFDFDF" rx="2" height="4" width="6" y="84" x="1"></rect>
+      </svg>
+    </div>
+    <div class="truckTires">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="tiresvg">
+        <circle stroke-width="3" stroke="#282828" fill="#282828" r="13.5" cy="15" cx="15"></circle>
+        <circle fill="#DFDFDF" r="7" cy="15" cx="15"></circle>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 30 30" class="tiresvg">
+        <circle stroke-width="3" stroke="#282828" fill="#282828" r="13.5" cy="15" cx="15"></circle>
+        <circle fill="#DFDFDF" r="7" cy="15" cx="15"></circle>
+      </svg>
+    </div>
+    <div class="road"></div>
+    <svg xml:space="preserve" viewBox="0 0 453.459 453.459" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" id="Capa_1" version="1.1" fill="#000000" class="lampPost">
+      <path d="M252.882,0c-37.781,0-68.686,29.953-70.245,67.358h-6.917v8.954c-26.109,2.163-45.463,10.011-45.463,19.366h9.993
+c-1.65,5.146-2.507,10.54-2.507,16.017c0,28.956,23.558,52.514,52.514,52.514c28.956,0,52.514-23.558,52.514-52.514
+c0-5.478-0.856-10.872-2.506-16.017h9.992c0-9.354-19.352-17.204-45.463-19.366v-8.954h-6.149C200.189,38.779,223.924,16,252.882,16
+c29.952,0,54.32,24.368,54.32,54.32c0,28.774-11.078,37.009-25.105,47.437c-17.444,12.968-37.216,27.667-37.216,78.884v113.914
+h-0.797c-5.068,0-9.174,4.108-9.174,9.177c0,2.844,1.293,5.383,3.321,7.066c-3.432,27.933-26.851,95.744-8.226,115.459v11.202h45.75
+v-11.202c18.625-19.715-4.794-87.527-8.227-115.459c2.029-1.683,3.322-4.223,3.322-7.066c0-5.068-4.107-9.177-9.176-9.177h-0.795
+V196.641c0-43.174,14.942-54.283,30.762-66.043c14.793-10.997,31.559-23.461,31.559-60.277C323.202,31.545,291.656,0,252.882,0z
+M232.77,111.694c0,23.442-19.071,42.514-42.514,42.514c-23.442,0-42.514-19.072-42.514-42.514c0-5.531,1.078-10.957,3.141-16.017
+h78.747C231.693,100.736,232.77,106.162,232.77,111.694z"></path>
+    </svg>
+  </div>
+</div>
+
+<!-- Main content div -->
+<div id="main-content" style="opacity: 0; transition: opacity 1s ease-in-out;">
+  <div class="input-group mb-3 mt-4">
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Sidebar for Categories -->
+            <aside class="col-lg-3 col-md-4 d-none d-md-block">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action active" data-category="all">All Categories</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Musical Instrument">Musical Instrument</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Gadgets">Gadgets</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Clothing">Clothing</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Jewelry">Jewelry</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Books">Books</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Toys">Toys</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Home Decor">Home Decor</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Sports">Sports</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Accessories">Accessories</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Automotive">Automotive</a>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-lg-9 col-md-8">
+                <!-- Search Bar -->
+                <div class="input-group mb-3">
+                    <input type="text" id="search" class="form-control" placeholder="Search Products...">
+                    <span class="input-group-text"><i class="fa fa-search"></i></span>
+                </div>
+
+                <!-- Alert for Add to Cart -->
+                <div id="alert-container" class="alert-container"></div>
+
+                <!-- Product Grid for Large Screens -->
+                <div class="row d-none d-md-flex" id="product-grid">
+                    {% for product in products %}
+                    <div class="col-lg-4 col-md-6 mb-4 product-card" data-name="{{ product.name }}" data-brand="{{ product.brand }}" data-category="{{ product.category }}">
+                        <div class="card h-100">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                            {% else %}
+                            <img src="/static/img/placeholder.png" class="card-img-top product-image" alt="{{ product.name }}">
+                            {% endif %}
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">{{ product.name }}</h5>
+                                <p class="card-text">{{ product.description }}</p>
+                                <p class="card-text"><strong>Price:</strong> Php {{ product.price }}</p>
+                                <div class="mt-auto">
+                                    <a href="{% url 'product_detail' product.id %}" class="btn btn-primary w-100 mb-2">View Details</a>
+                                    <form class="add-to-cart-form" data-product-id="{{ product.id }}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-secondary w-100">Add to Cart</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Swiper for Mobile Devices -->
+                <div class="swiper mySwiper d-md-none">
+                    <div class="swiper-wrapper">
+                        {% for product in products %}
+                        <div class="swiper-slide">
+                            <div class="card h-100 product-card" data-name="{{ product.name }}" data-brand="{{ product.brand }}" data-category="{{ product.category }}">
+                                {% if product.image %}
+                                <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                                {% else %}
+                                <img src="/static/img/placeholder.png" class="card-img-top product-image" alt="{{ product.name }}">
+                                {% endif %}
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">{{ product.name }}</h5>
+                                    <p class="card-text">{{ product.description }}</p>
+                                    <p class="card-text"><strong>Price:</strong> Php {{ product.price }}</p>
+                                    <div class="mt-auto">
+                                        <a href="{% url 'product_detail' product.id %}" class="btn btn-primary w-100 mb-2">View Details</a>
+                                        <form class="add-to-cart-form" data-product-id="{{ product.id }}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-secondary w-100">Add to Cart</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Preloader styles */
+  .loader {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .truckWrapper {
+    width: 200px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+    justify-content: flex-end;
+    overflow-x: hidden;
+  }
+  /* truck upper body */
+  .truckBody {
+    width: 130px;
+    height: fit-content;
+    margin-bottom: 6px;
+    animation: motion 1s linear infinite;
+  }
+  /* truck suspension animation*/
+  @keyframes motion {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  /* truck's tires */
+  .truckTires {
+    width: 130px;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 10px 0px 15px;
+    position: absolute;
+    bottom: 0;
+  }
+  .truckTires svg {
+    width: 24px;
+  }
+
+  .road {
+    width: 100%;
+    height: 1.5px;
+    background-color: #282828;
+    position: relative;
+    bottom: 0;
+    align-self: flex-end;
+    border-radius: 3px;
+  }
+  .road::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background-color: #282828;
+    right: -50%;
+    border-radius: 3px;
+    animation: roadAnimation 1.4s linear infinite;
+    border-left: 10px solid white;
+  }
+  .road::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    background-color: #282828;
+    right: -65%;
+    border-radius: 3px;
+    animation: roadAnimation 1.4s linear infinite;
+    border-left: 4px solid white;
+  }
+
+  .lampPost {
+    position: absolute;
+    bottom: 0;
+    right: -90%;
+    height: 90px;
+    animation: roadAnimation 1.4s linear infinite;
+  }
+
+  @keyframes roadAnimation {
+    0% {
+      transform: translateX(0px);
+    }
+    100% {
+      transform: translateX(-350px);
+    }
+  }
+
+    /* Reduce the height of the product cards */
+    .product-card .card {
+        height: 300px; /* Adjust the height as needed */
+        background-color: white; /* Light gray */
+    }
+
+    /* Adjust the product image height */
+    .product-card .card-img-top {
+        height: 150px; /* Set a fixed height for the image */
+        object-fit: cover; /* Ensure the image fits within the height */
+    }
+
+    /* Reduce padding inside the card body */
+    .product-card .card-body {
+        padding: 10px;
+    }
+
+    /* Adjust the title and text to fit smaller cards */
+    .product-card .card-title {
+        font-size: 1rem; /* Smaller font size for the title */
+        margin-bottom: 5px;
+        color: #000000; /* Black text */
+    }
+
+    .product-card .card-text {
+        font-size: 0.9rem; /* Smaller font size for the text */
+        margin-bottom: 5px;
+        color: #000000; /* Black text */
+    }
+
+    /* Adjust the buttons */
+    .product-card .btn-primary {
+        font-size: 0.85rem; /* Smaller font size for buttons */
+        padding: 5px 10px;
+        background-color: #EF8354; /* Orange */
+    }
+    
+    .product-card .btn-secondary {
+        font-size: 0.85rem; /* Smaller font size for buttons */
+        padding: 5px 10px;
+        background-color: #4F5D75; /* Dark blue-gray */
+    }
+    .list-group-item.active {
+    background-color: #4F5D75;
+    border-color: #4F5D75;
+}
+
+.list-group-item:hover {
+    background-color: #EF8354;
+    color: white;
+}
+</style>
+
+<!-- Swiper JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const preloader = document.getElementById('preloader');
+    const mainContent = document.getElementById('main-content');
+    
+    // Show preloader for 2.5 seconds
+    setTimeout(function() {
+      // Fade out preloader
+      preloader.style.opacity = '0';
+      preloader.style.transition = 'opacity 0.5s ease-in-out';
+      
+      // Fade in main content
+      mainContent.style.opacity = '1';
+      
+      // Remove preloader from DOM after transition
+      setTimeout(function() {
+        preloader.style.display = 'none';
+      }, 500);
+    }, 2500);
+  });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search");
+    const productCards = document.querySelectorAll(".product-card");
+    const productGrid = document.getElementById("product-grid");
+    const swiperWrapper = document.querySelector(".swiper-wrapper");
+    const categoryLinks = document.querySelectorAll(".list-group-item");
+    const alertContainer = document.getElementById("alert-container");
+
+    // Prepare product data for Fuse.js
+    const products = Array.from(productCards).map(card => ({
+        name: card.getAttribute("data-name"),
+        brand: card.getAttribute("data-brand"),
+        category: card.getAttribute("data-category"),
+        element: card
+    }));
+
+    // Initialize Fuse.js
+    const fuse = new Fuse(products, {
+        keys: ["name", "brand", "category"],
+        threshold: 0.3
+    });
+
+    // Initialize Swiper
+    var swiper = new Swiper(".mySwiper", {
+        grabCursor: true,
+        effect: "slide",
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+
+    // Search functionality
+    searchInput.addEventListener("input", function () {
+        const query = searchInput.value;
+        const results = fuse.search(query);
+
+        productCards.forEach(card => card.style.display = "none"); // Hide all cards initially
+
+        if (query === "") {
+            productCards.forEach(card => card.style.display = "block"); // Show all cards if query is empty
+        } else {
+            results.forEach(result => {
+                result.item.element.style.display = "block"; // Show only matched cards
+            });
+        }
+
+        // Reinitialize Swiper after updating the visibility of product cards
+        swiperWrapper.querySelectorAll(".swiper-slide").forEach(slide => {
+            if (slide.querySelector(".product-card").style.display === "block") {
+                slide.style.display = "block";
+            } else {
+                slide.style.display = "none";
+            }
+        });
+        swiper.update();
+    });
+
+    // Category filter functionality
+    categoryLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const category = this.getAttribute("data-category");
+
+            categoryLinks.forEach(link => link.classList.remove("active"));
+            this.classList.add("active");
+
+            productCards.forEach(card => {
+                if (category === "all" || card.getAttribute("data-category") === category) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // Reinitialize Swiper for mobile view
+            swiperWrapper.querySelectorAll(".swiper-slide").forEach(slide => {
+                if (slide.querySelector(".product-card").style.display === "block") {
+                    slide.style.display = "block";
+                } else {
+                    slide.style.display = "none";
+                }
+            });
+            swiper.update();
+        });
+    });
+
+    // Handle add to cart form submission
+    document.querySelectorAll(".add-to-cart-form").forEach(form => {
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const productId = this.getAttribute("data-product-id");
+            const csrfToken = this.querySelector("[name=csrfmiddlewaretoken]").value;
+
+            fetch(`/add_to_cart/${productId}/`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success alert
+                    const alert = document.createElement("div");
+                    alert.className = "alert alert-success alert-dismissible fade show";
+                    alert.role = "alert";
+                    alert.innerHTML = `
+                        ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    `;
+                    alertContainer.appendChild(alert);
+
+                    // Automatically fade out the alert after 3 seconds
+                    setTimeout(() => {
+                        alert.classList.remove("show");
+                        alert.classList.add("fade");
+                        setTimeout(() => alert.remove(), 150);
+                    }, 3000);
+
+                    // Optionally update the cart count (if displayed in the navbar)
+                    const cartCount = document.getElementById("cart-count");
+                    if (cartCount) {
+                        cartCount.textContent = data.cart_count;
+                    }
+                } else {
+                    // Show error alert
+                    const alert = document.createElement("div");
+                    alert.className = "alert alert-danger alert-dismissible fade show";
+                    alert.role = "alert";
+                    alert.innerHTML = `
+                        ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    `;
+                    alertContainer.appendChild(alert);
+
+                    setTimeout(() => {
+                        alert.classList.remove("show");
+                        alert.classList.add("fade");
+                        setTimeout(() => alert.remove(), 150);
+                    }, 3000);
+                }
+            })
+            .catch(error => {
+                console.error("Error adding to cart:", error);
+                const alert = document.createElement("div");
+                alert.className = "alert alert-danger alert-dismissible fade show";
+                alert.role = "alert";
+                alert.innerHTML = `
+                    An error occurred. Please try again.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                alertContainer.appendChild(alert);
+
+                setTimeout(() => {
+                    alert.classList.remove("show");
+                    alert.classList.add("fade");
+                    setTimeout(() => alert.remove(), 150);
+                }, 3000);
+            });
+        });
+    });
+});
+</script>
+
+{% endblock %}

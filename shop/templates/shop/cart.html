@@ -1,0 +1,56 @@
+{% extends 'shop/base.html' %}
+{% load multiply %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<style>
+    /* Add extra height or spacing for the cart page */
+.cart-page {
+    min-height: 80vh; /* Ensure the cart page has a minimum height */
+    padding-bottom: 50px; /* Add extra padding at the bottom */
+}
+</style>
+<div class="container mt-5 cart-page">
+    <h1 class="text-center mb-4 text-uppercase text-black">Cart</h1>
+    <div class="table-responsive">
+        <table id="cartTable" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Product Image</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-thumbnail" style="width: 60px;"></td>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>Php {{ item.product.price }}</td>
+                    <td>Php {{ item.product.price|multiply:item.quantity }}</td>
+                    <td>
+                        <div class="d-flex flex-row">
+                            <a href="{% url 'edit_cart' item.id %}" class="btn btn-secondary btn-sm rounded-circle me-2" style="background-color: #4D55CC; border: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm rounded-circle" style="background-color: #000000; border: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a href="{% url 'place_order_all' %}" class="btn bg-black text-white w-100 mt-3">Place Order</a>
+</div>
+<script>
+    $(document).ready(function() {
+        $('#cartTable').DataTable();
+    });
+</script>
+{% endblock %}

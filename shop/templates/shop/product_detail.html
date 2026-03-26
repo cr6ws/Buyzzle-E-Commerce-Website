@@ -1,0 +1,140 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Product Details{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4 mt-4 text-uppercase text-black">{{ product.name }}</h2>
+
+<!-- Alert for add to cart -->
+<div id="alert-container" class="alert-container"></div>
+
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% else %}
+        <img src="{% static 'img/placeholder.png' %}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <p><strong>Brand:</strong> {{ product.brand }}</p>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+        <p><strong>Price:</strong> Php {{ product.price }}</p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <form class="add-to-cart-form" data-product-id="{{ product.id }}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-lg w-100 mb-2">Add to Cart</button>
+        </form>
+        <a href="{% url 'place_order_form' product.id %}" class="btn bg-black placeO text-white btn-lg w-100">Place Order</a>
+    </div>
+</div>
+
+<h3 class="mt-5 bg-black text-uppercase text-white w-50 text-center rounded-2">Reviews</h3>
+{% for review in reviews %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ review.user.username }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Rating: {{ review.rating }} / 5</h6>
+        <p class="card-text">{{ review.comment }}</p>
+        <p class="card-text"><small class="text-muted">Reviewed on {{ review.created_at }}</small></p>
+        {% if review.user == user %}
+        <form method="post" action="{% url 'delete_review' review.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+{% if user.is_authenticated %}
+<h3 class="mt-5">Add a Review</h3>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="rating">Rating:</label>
+        <div id="rating" class="rating">
+            {% for i in "54321" %}
+            <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" {% if i == 5 %}checked{% endif %}>
+            <label for="star{{ i }}" class="fa fa-star"></label>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="comment">Comment:</label>
+        <textarea id="comment" name="comment" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success mt-3 w-100">Submit Review</button>
+</form>
+{% else %}
+<p><a href="{% url 'login' %}">Log in</a> to add a review.</p>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Handle add to cart form submission
+    document.querySelectorAll('.add-to-cart-form').forEach(form => {
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const productId = this.getAttribute('data-product-id');
+            const csrfToken = this.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(`/add_to_cart/${productId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const alertContainer = document.getElementById('alert-container');
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-success alert-dismissible fade show';
+                    alert.role = 'alert';
+                    alert.innerHTML = `
+                        ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    `;
+                    alertContainer.appendChild(alert);
+
+                    // Automatically fade out the alert after 3 seconds
+                    setTimeout(() => {
+                        alert.classList.remove('show');
+                        alert.classList.add('fade');
+                        setTimeout(() => alert.remove(), 150);
+                    }, 3000);
+                }
+            });
+        });
+    });
+});
+</script>
+
+<style>
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.rating input:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label {
+    color: #f5b301;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+body {
+  font-family: "Montserrat", sans-serif !important;
+}
+.btn-primary {
+  background-color: #4d55cc;
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #7a73d1;
+}
+.card {
+  border-radius: 20px !important;
+  background: #e0e0e0;
+  box-shadow:  25px 25px 50px #bebebe,
+               -25px -25px 50px #ffffff;
+}
+.card h2 {
+    color: #211c84;
+    text-align: center;
+    text-transform: uppercase;
+}
+.form-control {
+  border-radius: 0;
+}
+
+/* Custom styles for form fields */
+form p {
+  font-size: 0.875rem; /* Decrease font size */
+  margin-bottom: 1rem; /* Reduce margin */
+}
+form label {
+  font-size: 1rem; /* Decrease font size */
+
+}
+form input {
+  font-size: 0.875rem; /* Decrease font size */
+}

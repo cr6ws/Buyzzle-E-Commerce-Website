@@ -1,0 +1,33 @@
+{% extends 'shop/admin_base.html' %}
+{% block title %}Edit Product{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4" style="color: #211C84;">Edit Product</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.name.label_tag }} {{ form.name }}
+    </div>
+    <div class="mb-3">
+        {{ form.brand.label_tag }} {{ form.brand }}
+    </div>
+    <div class="mb-3">
+        {{ form.price.label_tag }} {{ form.price }}
+    </div>
+    <div class="mb-3">
+        {{ form.category.label_tag }} {{ form.category }}
+    </div>
+    <div class="mb-3">
+        {{ form.payment_option.label_tag }} {{ form.payment_option }}
+    </div>
+    <div class="mb-3">
+        {{ form.stock.label_tag }} {{ form.stock }}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label_tag }} {{ form.description }}
+    </div>
+    <div class="mb-3">
+        {{ form.image.label_tag }} {{ form.image }}
+    </div>
+    <button type="submit" class="btn btn-primary w-100" style="background-color: #4D55CC; border: none;">Save Changes</button>
+</form>
+{% endblock %}

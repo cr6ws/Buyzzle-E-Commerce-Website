@@ -1,0 +1,217 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+body {
+  font-family: 'Montserrat', sans-serif !important; /* Use Montserrat font */
+  background-color: #F7F7F7; /* Light gray background */
+  color: #000000; /* Black text */
+  line-height: 1.6; /* Increase line height for readability */
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1; /* Push the footer to the bottom */
+  margin-bottom: 50px; /* Add spacing below the main content */
+}
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5) !important; /* White border for toggler */
+}
+
+.navbar-toggler-icon {
+  filter: invert(1) brightness(100) !important; /* White toggler icon */
+}
+/* Navbar styling */
+.navbar {
+  background-color: #2D3142 !important; /* Dark blue-gray */
+  height: 60px; /* Fixed height for the navbar */
+  display: flex;
+  align-items: center; /* Vertically center the content */
+}
+.navbar-brand,
+.nav-link {
+  color: #FFFFFF !important; /* White text */
+}
+.btn-primary {
+  background-color: #EF8354; /* Orange */
+  border: none;
+}
+.btn-secondary {
+    background-color: black !important; /* Dark blue-gray */
+    border: none;
+}
+.btn-primary:hover {
+  background-color: #4F5D75; /* Dark blue-gray */
+}
+.btn-secondary:hover {
+    background-color: #EF8354 !important; /* Orange */
+}
+.placeO:hover {
+  background-color: #EF8354 !important; /* Orange */
+}
+.card {
+    border: none; /* Remove border */
+    border-radius: 5px;
+    background-color: #BFC0C0; /* Light gray */
+    color: #000000; /* Black text */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    height: 100%; /* Ensure all cards have the same height */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth scaling and shadow transition */
+}
+.card:hover {
+  transform: scale(1.05); /* Slightly scale up the card */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add a stronger shadow */
+}
+
+/* Ensure the card image scales smoothly */
+.card img {
+  transition: transform 0.3s ease; /* Smooth image scaling */
+}
+
+
+.card-title {
+    color: black;
+    text-decoration: underline;
+    text-align: center;
+    text-transform: uppercase;
+}
+.btns a{
+    background-color: #EF8354;
+    color: white;
+    text-transform: uppercase;
+}
+.btns button{
+    background-color: #4F5D75;
+    color: white;
+    text-transform: uppercase;
+}
+.form-control {
+  border-radius: 0;
+}
+.btn-close {
+  background-color: #b5a8d5;
+}
+/* Custom styles for form fields */
+form p {
+  font-size: 0.875rem; /* Decrease font size */
+  margin-bottom: 0.05rem; /* Reduce margin */
+}
+form label {
+  font-size: 0.875rem; /* Decrease font size */
+}
+form input {
+  font-size: 0.875rem; /* Decrease font size */
+}
+/* Custom styles for product cards */
+.product-card .card {
+  height: 100%;
+}
+.product-image {
+  height: 200px;
+  object-fit: cover;
+}
+.product-card .btn {
+    background-color: #EF8354; /* Orange */
+    color: #FFFFFF; /* White text */
+    border: none;
+}
+.product-card .btn:hover {
+    background-color: #4F5D75; /* Dark blue-gray */
+}
+/* Show icons only on mobile devices */
+@media (max-width: 767.98px) {
+  .nav-item .fa {
+    display: inline-block;
+    margin-right: 0.5rem;
+  }
+}
+@media (min-width: 768px) {
+  .nav-item .fa {
+    display: none;
+  }
+}
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5) !important; /* White border for toggler */
+}
+.navbar-toggler-icon {
+  filter: invert(1) brightness(100) !important; /* White toggler icon */
+}
+.lgb {
+    background-color: purple !important;
+}
+#aref {
+    color: black !important;
+}
+/* Alert container styles */
+.alert-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    width: auto;
+    max-width: 300px;
+}
+.swiper-button-next,
+.swiper-button-prev {
+margin-top: -100px !important;
+color: black !important; 
+}
+
+/* Logo styling */
+.navbar-brand img.logo {
+    height: 150px; /* Adjust the logo height as needed */
+    width: auto; /* Maintain aspect ratio */
+    object-fit: contain; /* Ensure the image fits within the container */
+    margin: 0; /* Remove any default margin */
+}
+
+/* Ensure navbar links are vertically centered */
+.navbar-nav .nav-link {
+  line-height: normal;
+  padding: 0.5rem 1rem;
+}
+
+
+/* Footer styles */
+.footer {
+    background-color: #000000; /* Black background */
+    color: #FFFFFF; /* White text */
+    width: 100%; /* Full width of the page */
+    padding: 20px 0; /* Add vertical padding */
+    margin: 0; /* Remove any default margin */
+    box-sizing: border-box; /* Ensure padding doesn't affect width */
+    position: relative; /* Ensure proper placement */
+    bottom: 0;
+}
+
+.footer-container {
+    max-width: 1200px; /* Center the content */
+    margin: 0 auto; /* Center the container horizontally */
+    padding: 0 15px; /* Add horizontal padding */
+}
+@media (max-width: 991.98px) {
+  .navbar {
+    position: relative;
+    z-index: 1050; /* Higher than other elements */
+}
+.navbar-collapse {
+    position: absolute;
+    top: 60px; /* Adjust based on navbar height */
+    left: 0;
+    width: 100%;
+    background-color: #2D3142; /* Same as navbar color */
+    z-index: 1051; /* Ensure it's on top */
+}
+
+  .navbar-nav .nav-item {
+    text-align: center;
+    padding: 0.5rem 0;
+  }
+}

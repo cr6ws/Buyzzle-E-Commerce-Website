@@ -1,0 +1,88 @@
+{% extends 'shop/admin_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1 class="text-center mb-4 mt-4" style="background-color: purple; color: white;">ADMIN DASHBOARD</h1>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <h3 id="title" class="text-center text-black bg-dark-subtle" style="color: white;">Recent Orders</h3>
+        <div class="table-responsive">
+            <table id="recentOrdersTable" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>{{ order.order_date }}</td>
+                        <td>Php {{ order.total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <h3 class="text-center text-black bg-dark-subtle" style="color: white;">Top Selling Products</h3>
+        <div class="table-responsive">
+            <table id="topSellingProductsTable" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Total Sold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in top_selling_products %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.total_sold }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h3 class="text-center text-black bg-dark-subtle">Low Stock Alerts</h3>
+        <div class="table-responsive">
+            <table id="lowStockAlertsTable" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in low_stock_alerts %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.stock }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#recentOrdersTable').DataTable();
+        $('#topSellingProductsTable').DataTable();
+        $('#lowStockAlertsTable').DataTable();
+    });
+</script>
+
+{% endblock %}

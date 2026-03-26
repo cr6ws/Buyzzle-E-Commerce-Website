@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block title %}Order Success{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-body text-center">
+            <h2 class="card-title text-success">Order Placed Successfully</h2>
+            <p class="card-text">Your order has been placed successfully. You will receive a confirmation email shortly.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3" style="background-color: #4D55CC; border: none;">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

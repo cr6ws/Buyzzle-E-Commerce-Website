@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status Update</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; background-color: #f7f7f7; color: #333333;">
+    <!-- Main Table -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f7f7f7;">
+        <tr>
+            <td align="center" style="padding: 30px 0;">
+                <!-- Email Container -->
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); max-width: 600px; width: 100%;">
+                    <!-- Header -->
+                    <tr>
+                        <td align="center" style="padding: 30px 30px 20px 30px; border-bottom: 1px solid #eeeeee;">
+                            <img src="https://via.placeholder.com/150x50/211C84/FFFFFF?text=RTW+Shop" alt="RTW Shop" style="max-width: 150px; height: auto;">
+                        </td>
+                    </tr>
+                    
+                    <!-- Title -->
+                    <tr>
+                        <td align="center" style="padding: 30px 30px 15px 30px;">
+                            <h1 style="margin: 0; font-size: 24px; color: #211C84; font-weight: 600;">Order Status Update</h1>
+                            <p style="margin: 10px 0 0 0; color: #666666; font-size: 16px;">Order #{{ order.id }}</p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Order Status Tracker -->
+                    <tr>
+                        <td style="padding: 0 30px 20px 30px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 15px 0;">
+                                <tr>
+                                    <td align="center">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <!-- Pending -->
+                                                <td align="center" width="25%" style="position: relative;">
+                                                    <div style="background-color: {% if status == 'Pending' %}#FF9800{% elif status == 'Confirmed' or status == 'On the Way' or status == 'Delivered' %}#4CAF50{% else %}#dddddd{% endif %}; width: 30px; height: 30px; border-radius: 50%; line-height: 30px; margin: 0 auto; color: white; font-weight: bold; font-size: 14px;">1</div>
+                                                    <p style="margin: 5px 0 0 0; font-size: 12px; color: {% if status == 'Pending' %}#FF9800{% elif status == 'Confirmed' or status == 'On the Way' or status == 'Delivered' %}#4CAF50{% else %}#777777{% endif %}; font-weight: {% if status == 'Pending' %}bold{% else %}normal{% endif %};">Pending</p>
+                                                </td>
+                                                
+                                                <!-- Confirmed -->
+                                                <td align="center" width="25%" style="position: relative;">
+                                                    <div style="background-color: {% if status == 'Confirmed' %}#FF9800{% elif status == 'On the Way' or status == 'Delivered' %}#4CAF50{% else %}#dddddd{% endif %}; width: 30px; height: 30px; border-radius: 50%; line-height: 30px; margin: 0 auto; color: white; font-weight: bold; font-size: 14px;">2</div>
+                                                    <p style="margin: 5px 0 0 0; font-size: 12px; color: {% if status == 'Confirmed' %}#FF9800{% elif status == 'On the Way' or status == 'Delivered' %}#4CAF50{% else %}#777777{% endif %}; font-weight: {% if status == 'Confirmed' %}bold{% else %}normal{% endif %};">Confirmed</p>
+                                                </td>
+                                                
+                                                <!-- On the Way -->
+                                                <td align="center" width="25%" style="position: relative;">
+                                                    <div style="background-color: {% if status == 'On the Way' %}#FF9800{% elif status == 'Delivered' %}#4CAF50{% else %}#dddddd{% endif %}; width: 30px; height: 30px; border-radius: 50%; line-height: 30px; margin: 0 auto; color: white; font-weight: bold; font-size: 14px;">3</div>
+                                                    <p style="margin: 5px 0 0 0; font-size: 12px; color: {% if status == 'On the Way' %}#FF9800{% elif status == 'Delivered' %}#4CAF50{% else %}#777777{% endif %}; font-weight: {% if status == 'On the Way' %}bold{% else %}normal{% endif %};">On the Way</p>
+                                                </td>
+                                                
+                                                <!-- Delivered -->
+                                                <td align="center" width="25%" style="position: relative;">
+                                                    <div style="background-color: {% if status == 'Delivered' %}#4CAF50{% else %}#dddddd{% endif %}; width: 30px; height: 30px; border-radius: 50%; line-height: 30px; margin: 0 auto; color: white; font-weight: bold; font-size: 14px;">4</div>
+                                                    <p style="margin: 5px 0 0 0; font-size: 12px; color: {% if status == 'Delivered' %}#4CAF50{% else %}#777777{% endif %}; font-weight: {% if status == 'Delivered' %}bold{% else %}normal{% endif %};">Delivered</p>
+                                                </td>
+                                            </tr>
+                                            
+                                            <!-- Progress Bar -->
+                                            <tr>
+                                                <td colspan="4" style="padding: 5px 0 15px;">
+                                                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="height: 4px; background-color: #eeeeee; border-radius: 2px;">
+                                                        <tr>
+                                                            <td style="width: {% if status == 'Pending' %}12.5{% elif status == 'Confirmed' %}37.5{% elif status == 'On the Way' %}62.5{% elif status == 'Delivered' %}100{% endif %}%; background-color: #4CAF50; height: 4px; border-radius: 2px 0 0 2px;"></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Message Body -->
+                    <tr>
+                        <td style="padding: 10px 30px 30px 30px;">
+                            <p style="margin: 0; line-height: 1.6; font-size: 16px;">Dear <strong>{{ user.username }}</strong>,</p>
+                            <p style="margin: 15px 0; line-height: 1.6; font-size: 16px;">Your order status has been updated to <strong style="color: #211C84;">{{ status }}</strong>.</p>
+                            
+                            <!-- Status-specific message -->
+                            {% if status == 'Pending' %}
+                            <p style="margin: 15px 0; line-height: 1.6; font-size: 16px;">We have received your order and are processing it. You'll receive another notification when your order is confirmed.</p>
+                            {% elif status == 'Confirmed' %}
+                            <p style="margin: 15px 0; line-height: 1.6; font-size: 16px;">Great news! Your order has been confirmed and is being prepared for shipping.</p>
+                            {% elif status == 'On the Way' %}
+                            <p style="margin: 15px 0; line-height: 1.6; font-size: 16px;">Your order is now on its way to you! Track your delivery for the most up-to-date information.</p>
+                            {% elif status == 'Delivered' %}
+                            <p style="margin: 15px 0; line-height: 1.6; font-size: 16px;">Your order has been delivered! We hope you enjoy your purchase.</p>
+                            {% endif %}
+                            
+                            <p style="margin: 20px 0 10px; line-height: 1.6; font-size: 16px;">Thank you for shopping with us!</p>
+                        </td>
+                    </tr>
+                    
+                    <!-- CTA Button -->
+                    <tr>
+                        <td align="center" style="padding: 0 30px 30px 30px;">
+                            <table border="0" cellpadding="0" cellspacing="0" style="background-color: #211C84; border-radius: 4px;">
+                                <tr>
+                                    <td align="center" valign="middle" style="padding: 12px 24px;">
+                                        <a href="http://127.0.0.1:8000/order_tracking/" target="_blank" style="color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; display: inline-block;">View Order Details</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px 30px; background-color: #f5f5f5; border-radius: 0 0 8px 8px; text-align: center;">
+                            <p style="margin: 0; font-size: 14px; color: #777777;">If you have any questions, please contact our customer service.</p>
+                            <p style="margin: 10px 0 0 0; font-size: 14px; color: #777777;">&copy; 2025 RTW Shop. All rights reserved.</p>
+                        </td>
+                    </tr>
+                </table>
+                <!-- End Email Container -->
+            </td>
+        </tr>
+    </table>
+    <!-- End Main Table -->
+</body>
+</html>

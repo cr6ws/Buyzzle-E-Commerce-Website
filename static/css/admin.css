@@ -1,0 +1,106 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+body {
+    font-family: "Montserrat", sans-serif !important;
+}
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5); /* Optional: Change border color to white */
+}
+
+.navbar-toggler-icon {
+    filter: invert(1) brightness(100); /* Invert the color to white */
+}
+.navbar {
+    background-color: black;
+}
+.navbar-brand, .nav-link {
+    color: #ffffff !important;
+}
+.addP {
+    background-color:purple !important;
+    color: white;
+    float: right;
+}
+.btn-primary:hover {
+    background-color: #7A73D1;
+}
+.card {
+    border: none; /* Remove border */
+    border-radius: 5px;
+    background-color: #BFC0C0; /* Light gray */
+    color: #000000; /* Black text */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    height: 100%; /* Ensure all cards have the same height */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth scaling and shadow transition */
+}
+.card:hover {
+  transform: scale(1.05); /* Slightly scale up the card */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add a stronger shadow */
+}
+.card-title {
+    color: black;
+    text-decoration: underline;
+    text-align: center;
+    text-transform: uppercase;
+}
+.form-control {
+    border-radius: 0;
+}
+.btns a{
+    background-color: purple;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+.btns button{
+    background-color: black;
+    color: white;
+    text-transform: uppercase;
+}
+.btn-close {
+    background-color: black;
+}
+/* Custom styles for form fields */
+form p {
+    font-size: 0.875rem; /* Decrease font size */
+    margin-bottom: 0.05rem; /* Reduce margin */
+}
+form label {
+    font-size: 0.875rem; /* Decrease font size */
+}
+form input {
+    font-size: 0.875rem; /* Decrease font size */
+}
+/* Custom styles for product cards */
+.product-card .card {
+    height: 100%;
+}
+.product-image {
+    height: 200px;
+    object-fit: cover;
+}
+/* Show icons only on mobile devices */
+@media (max-width: 767.98px) {
+    .nav-item .fa {
+        display: inline-block;
+        margin-right: 0.5rem;
+    }
+}
+@media (min-width: 768px) {
+    .nav-item .fa {
+        display: none;
+    }
+}
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255, 255, 255, 1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.swiper-pagination-bullet {
+background-color: black !important; /* Change this color to your desired color */
+}
+.swiper-button-next,
+.swiper-button-prev {
+margin-top: -100px !important;
+color: black !important; 
+}

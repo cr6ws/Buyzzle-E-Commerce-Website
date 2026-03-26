@@ -1,0 +1,287 @@
+{% extends 'shop/admin_base.html' %}
+{% block title %}Admin Products{% endblock %}
+{% block content %}
+<style>
+    /* Sidebar styles */
+.list-group-item.active {
+    background-color: purple;
+    border-color: #4F5D75;
+}
+.card {
+    border: none; /* Remove border */
+    border-radius: 5px;
+    background-color: #BFC0C0; /* Light gray */
+    color: #000000; /* Black text */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    height: 100%; /* Ensure all cards have the same height */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth scaling and shadow transition */
+}
+.card:hover {
+  transform: scale(1.05); /* Slightly scale up the card */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add a stronger shadow */
+}
+
+.list-group-item:hover {
+    background-color: black;
+    color: white;
+}
+
+/* Product card styles */
+.product-card .card {
+    height: 300px; /* Adjust the height as needed */
+    background-color: white; /* Light gray */
+}
+
+.product-card .card-img-top {
+    height: 150px; /* Set a fixed height for the image */
+    object-fit: cover; /* Ensure the image fits within the height */
+}
+
+.product-card .card-body {
+    padding: 10px;
+}
+
+.product-card .card-title {
+    font-size: 1rem; /* Smaller font size for the title */
+    margin-bottom: 5px;
+    color: #000000; /* Black text */
+}
+
+.product-card .card-text {
+    font-size: 0.9rem; /* Smaller font size for the text */
+    margin-bottom: 5px;
+    color: #000000; /* Black text */
+}
+
+.product-card .btn-primary {
+    font-size: 0.85rem; /* Smaller font size for buttons */
+    padding: 5px 10px;
+    background-color: black; /* Orange */
+    border: none;
+}
+
+.product-card .btn-primary:hover {
+    background-color: purple; /* Dark blue-gray */
+}
+
+.product-card .btn-danger {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    background-color: #DC3545; /* Red */
+}
+
+.product-card .btn-danger:hover {
+    background-color: #A71D2A; /* Darker red */
+}
+
+/* Swiper styles */
+.swiper-button-next,
+.swiper-button-prev {
+    color: black !important;
+}
+
+.swiper-pagination-bullet {
+    background-color: black !important;
+}
+</style>
+<h2 class="text-center mb-4 mt-3 bg-black" style="color: white;">Products</h2>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar for Categories -->
+        <aside class="col-lg-3 col-md-4 d-none d-md-block">
+            <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action active" data-category="all">All Categories</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Musical Instrument">Musical Instrument</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Gadgets">Gadgets</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Clothing">Clothing</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Jewelry">Jewelry</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Books">Books</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Toys">Toys</a>
+                <a href="#" class="list-group-item list-group-item-action" data-category="Home Decor">Home Decor</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Sports">Sports</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Accessories">Accessories</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-category="Automotive">Automotive</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="col-lg-9 col-md-8">
+            <!-- Add Product Button -->
+            
+
+            <!-- Search Bar -->
+            <div class="input-group mb-2">
+                <input type="text" id="search" class="form-control" placeholder="Search Products...">
+                <span class="input-group-text"><i class="fa fa-search"></i></span>
+            </div>
+            <div class="d-flex justify-content-end mb-2">
+                <a href="{% url 'add_product' %}" class="btn btn-dark fs-8">+ Add Products</a>
+            </div>
+
+            <!-- Product Grid for Large Screens -->
+            <div class="row d-none d-md-flex" id="product-grid">
+                {% for product in products %}
+                <div class="col-lg-4 col-md-6 mb-4 product-card" data-name="{{ product.name }}" data-brand="{{ product.brand }}" data-category="{{ product.get_category_display }}">
+                    <div class="card h-100">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                        {% else %}
+                        <img src="/static/img/placeholder.png" class="card-img-top product-image" alt="{{ product.name }}">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text"><strong>Brand:</strong> {{ product.brand }}</p>
+                            <p class="card-text"><strong>Price:</strong> Php {{ product.price }}</p>
+                            <p class="card-text"><strong>Category:</strong> {{ product.get_category_display }}</p>
+                            <p class="card-text"><strong>Stock:</strong> {{ product.stock }}</p>
+                            <div class="mt-auto">
+                                <a href="{% url 'edit_product' product.id %}" class="btn btn-primary w-100 mb-2">Edit</a>
+                                <button class="btn btn-danger w-100" data-bs-toggle="modal" data-bs-target="#deleteProductModal" data-id="{{ product.id }}" data-name="{{ product.name }}">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Swiper for Mobile Devices -->
+            <div class="swiper mySwiper d-md-none">
+                <div class="swiper-wrapper">
+                    {% for product in products %}
+                    <div class="swiper-slide">
+                        <div class="card h-100 product-card" data-name="{{ product.name }}" data-brand="{{ product.brand }}" data-category="{{ product.get_category_display }}">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                            {% else %}
+                            <img src="/static/img/placeholder.png" class="card-img-top product-image" alt="{{ product.name }}">
+                            {% endif %}
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">{{ product.name }}</h5>
+                                <p class="card-text"><strong>Brand:</strong> {{ product.brand }}</p>
+                                <p class="card-text"><strong>Price:</strong> Php {{ product.price }}</p>
+                                <p class="card-text"><strong>Category:</strong> {{ product.get_category_display }}</p>
+                                <p class="card-text"><strong>Stock:</strong> {{ product.stock }}</p>
+                                <div class="mt-auto">
+                                    <a href="{% url 'edit_product' product.id %}" class="btn btn-primary w-100 mb-2">Edit</a>
+                                    <button class="btn btn-danger w-100" data-bs-toggle="modal" data-bs-target="#deleteProductModal" data-id="{{ product.id }}" data-name="{{ product.name }}">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Delete Product Modal -->
+<div class="modal fade" id="deleteProductModal" tabindex="-1" aria-labelledby="deleteProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteProductModalLabel">Delete Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the product "<span id="deleteProductName"></span>"?</p>
+                <form id="deleteProductForm" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" style="background-color: #DC3545; border: none;">Delete</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Swiper JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search");
+    const productCards = document.querySelectorAll(".product-card");
+    const productGrid = document.getElementById("product-grid");
+    const swiperWrapper = document.querySelector(".swiper-wrapper");
+    const categoryLinks = document.querySelectorAll(".list-group-item");
+
+    // Search functionality
+    searchInput.addEventListener("input", function () {
+        const query = searchInput.value.toLowerCase();
+        productCards.forEach(card => {
+            const name = card.getAttribute("data-name").toLowerCase();
+            const brand = card.getAttribute("data-brand").toLowerCase();
+            const category = card.getAttribute("data-category").toLowerCase();
+            if (name.includes(query) || brand.includes(query) || category.includes(query)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+
+    // Category filter functionality
+    categoryLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const category = this.getAttribute("data-category");
+
+            categoryLinks.forEach(link => link.classList.remove("active"));
+            this.classList.add("active");
+
+            productCards.forEach(card => {
+                if (category === "all" || card.getAttribute("data-category") === category) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // Reinitialize Swiper for mobile view
+            swiperWrapper.querySelectorAll(".swiper-slide").forEach(slide => {
+                if (slide.querySelector(".product-card").style.display === "block") {
+                    slide.style.display = "block";
+                } else {
+                    slide.style.display = "none";
+                }
+            });
+            swiper.update();
+        });
+    });
+
+    // Initialize Swiper for mobile view only
+    if (window.innerWidth < 768) {
+        var swiper = new Swiper(".mySwiper", {
+            grabCursor: true,
+            effect: "slide",
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    }
+
+    // Delete Product Modal
+    const deleteProductModal = document.getElementById('deleteProductModal');
+    deleteProductModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        const name = button.getAttribute('data-name');
+
+        const form = deleteProductModal.querySelector('form');
+        form.action = `/delete_product/${id}/`;
+        deleteProductModal.querySelector('#deleteProductName').textContent = name;
+    });
+});
+</script>
+
+{% endblock %}
